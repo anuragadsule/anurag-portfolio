@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anurag Adsule — AI/ML Student Portfolio</title>
+<meta name="description" content="Portfolio of Anurag Adsule, final-year AI/ML diploma student. Projects: AgroX and StudentOS. Currently working at Zepto Solutions.">
+<meta property="og:title" content="Anurag Adsule — AI/ML Student Portfolio">
+<meta property="og:description" content="Projects, experience and skills of Anurag Adsule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--fg:#f5f5f5;--muted:#9a9a9a;--line:#262626;--card:#0d0d0d;--shine:#fff;--nav:60px;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#fafafa;--fg:#0a0a0a;--muted:#5c5c5c;--line:#dcdcdc;--card:#fff;--shine:#000;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:calc(var(--nav) + env(safe-area-inset-top,0px))}
+body{margin:0;overflow-wrap:anywhere;background:var(--bg);color:var(--fg);font:400 17px/1.7 Inter,system-ui,sans-serif;transition:background .3s,color .3s}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav{position:relative;z-index:1}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:16px}
+.brand{font:700 18px Sora,sans-serif;text-decoration:none;white-space:nowrap}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav ul a{display:inline-block;padding:10px 0;text-decoration:none;color:var(--muted);font-size:15px;font-weight:500;white-space:nowrap;transition:color .2s}
+nav ul a:hover{color:var(--fg)}
+nav ul a[aria-current="page"]{color:var(--fg);box-shadow:inset 0 -2px var(--fg)}
+.modes{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;flex:none}
+.modes button{font:600 13px Inter,sans-serif;border:0;background:transparent;color:var(--muted);padding:6px 13px;border-radius:999px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.view{display:flex;align-items:center;min-height:calc(100vh - var(--nav));min-height:calc(100svh - var(--nav));padding:56px 0;border-top:1px solid var(--line);scroll-snap-align:start}
+.view>.wrap{width:100%}
+.hero{padding:56px 0;border-top:0}
+.hero h1{font-size:clamp(44px,10vw,98px);font-weight:800;letter-spacing:-.035em;
+background:linear-gradient(110deg,var(--muted) 20%,var(--shine) 40%,var(--muted) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
+@keyframes shine{from{background-position:150% 0}to{background-position:-100% 0}}
+.hero p{max-width:34em;color:var(--muted);font-size:20px;margin:28px 0 36px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;display:inline-block;padding:13px 26px;border-radius:10px;border:1px solid var(--fg);text-decoration:none;font-weight:600;transition:transform .2s}
+.btn.solid{background:var(--fg);color:var(--bg)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(128,128,128,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover{transform:translateY(-2px)}.btn:hover::after{left:130%}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:36px;letter-spacing:-.02em}
+.lead{font-size:20px;max-width:36em;color:var(--muted);margin:0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;margin-top:36px}
+.info div{padding:16px 0;border-top:1px solid var(--line)}
+.info small{display:block;color:var(--muted);font-size:14px}
+.info b{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px;overflow:hidden;transition:border-color .3s,transform .3s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(128,128,128,.22),transparent 70%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:var(--muted);transform:translateY(-4px)}.card:hover::before{opacity:1}
+.card>*{position:relative}
+.card h3{font-size:26px;margin-bottom:4px}
+.card small{color:var(--muted)}
+.card p{margin:16px 0 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.tags span{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.links a{display:inline-block;padding:9px 18px;border:1px solid var(--fg);border-radius:8px;font-size:15px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}.links a:hover{background:var(--fg);color:var(--bg)}
+.tl{border-left:1px solid var(--line);margin-left:6px;padding-left:32px}
+.job{position:relative;padding-bottom:40px}.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-39px;top:9px;width:13px;height:13px;border-radius:50%;background:var(--fg);box-shadow:0 0 0 4px var(--bg)}
+.job.now::before{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 4px var(--bg),0 0 0 4px rgba(128,128,128,.6)}100%{box-shadow:0 0 0 4px var(--bg),0 0 0 16px rgba(128,128,128,0)}}
+.job time{color:var(--muted);font-size:14px;font-weight:600}
+.job h3{font-size:22px;margin:2px 0}
+.job p{margin:6px 0 0;color:var(--muted)}
+.sg{margin-bottom:26px}.sg h3{font-size:17px;color:var(--muted);font-weight:600;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);background:var(--card);padding:8px 18px;border-radius:999px;font-weight:500;transition:border-color .2s,transform .2s}
+.chips span:hover{border-color:var(--fg);transform:translateY(-2px)}
+.sub{color:var(--muted);margin:0 0 24px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+@media (max-width:640px){
+body{font-size:16px}.wrap{padding:0 18px}
+nav .wrap{flex-wrap:wrap;gap:4px 12px;padding-top:10px;padding-bottom:0}
+.brand{font-size:17px}.modes{margin-left:auto}
+nav ul{order:3;width:100%;gap:22px}
+.view{padding:40px 0}.hero{padding:40px 0}:root{--nav:100px}
+.hero h1{font-size:clamp(38px,12.5vw,60px)}.hero p{font-size:18px;margin:20px 0 28px}
+.btns{gap:10px}.btn{flex:1 1 140px;text-align:center;padding:14px 16px}
+h2{margin-bottom:28px}.lead{font-size:18px}.info{margin-top:28px}
+.card{padding:24px}.card h3{font-size:23px}
+.tl{padding-left:24px}.job::before{left:-31px}.job h3{font-size:20px}
+.chips{gap:8px}.chips span{padding:7px 14px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<script>
+try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}
+</script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><div class="wrap"><a class="brand" href="#home">Anurag Adsule</a>
+<ul>
+<li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#works">Works</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+<div class="modes" role="group" aria-label="Colour mode"><button type="button" data-m="light" aria-pressed="false">Normal</button><button type="button" data-m="dark" aria-pressed="true">Dark</button></div>
+</div></nav>
+
+<main>
+<section id="home" class="view hero"><div class="wrap">
+<h1>Anurag Adsule</h1>
+<p>Final-year AI/ML diploma student who builds AI products. Currently working at Zepto Solutions.</p>
+<div class="btns">
+<a class="btn solid" href="https://github.com/anuragadsule" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/anurag-adsule-440b02379" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="mailto:anuragadsule19@gmail.com">Email</a>
+</div></div></section>
+
+<section id="about" class="view"><div class="wrap"><h2 class="rv">About</h2>
+<p class="lead rv">I am a final-year AI/ML diploma student from Maharashtra. I build practical AI products, from a price-fairness platform for farmers to a study platform for students, and I work as a full stack developer at Zepto Solutions.</p>
+<div class="info rv">
+<div><small>Location</small><b>Kolhapur, Maharashtra</b></div>
+<div><small>Education</small><b>Diploma in AI/ML (final year), Sharad Institute of Technology Polytechnic, Yadrav</b></div>
+<div><small>Currently</small><b>Full Stack Developer, Zepto Solutions</b></div>
+<div><small>Email</small><b><a href="mailto:anuragadsule19@gmail.com">anuragadsule19@gmail.com</a></b></div>
+</div></div></section>
+
+<section id="works" class="view"><div class="wrap"><h2 class="rv">Works</h2>
+<div class="grid">
+<article class="card rv"><h3>AgroX</h3><small>MandiNyay AI</small><p>An AI platform that helps farmers check whether the mandi price they are offered is fair. Built as my diploma final-year project and a hackathon entry.</p><div class="tags"><span>Fair Price Score</span><span>Marathi voice input and output</span><span>Price forecast</span><span>Mandi comparison</span></div><div class="links"><a href="https://agrox-delta.vercel.app/" target="_blank" rel="noopener">Live demo</a></div></article>
+<article class="card rv"><h3>StudentOS</h3><small>Student productivity platform</small><p>An all-in-one AI study platform for Indian students with 43+ tools, including AI chat, homework help, doubt solving, notes and quiz generators, and a study planner. Built as my industrial training project.</p><div class="tags"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Tailwind CSS</span></div><div class="links"><a href="https://studentos-ai.vercel.app/" target="_blank" rel="noopener">Live demo</a></div></article>
+</div></div></section>
+
+<section id="experience" class="view"><div class="wrap"><h2 class="rv">Experience</h2>
+<div class="tl">
+<div class="job now rv"><time>Present</time><h3>Full Stack Developer, Zepto Solutions</h3><p>Working on web development with the team at <a href="https://zeptosolutions.com" target="_blank" rel="noopener">zeptosolutions.com</a>.</p></div>
+<div class="job rv"><time>May 2026 – Jul 2026</time><h3>AI/ML Industrial Training, LivetechINDIA</h3><p>8-week MSBTE industrial training covering Python, data analysis, Scikit-learn, NLP and deep learning basics.</p></div>
+<div class="job rv"><time>Final year</time><h3>Diploma in AI/ML</h3><p>Sharad Institute of Technology Polytechnic, Yadrav.</p></div>
+</div></div></section>
+
+<section id="skills" class="view"><div class="wrap"><h2 class="rv">Skills</h2>
+<div class="sg rv"><h3>Programming</h3><div class="chips"><span>Python</span><span>C / C++</span><span>Java (Basics)</span></div></div>
+<div class="sg rv"><h3>AI and frameworks</h3><div class="chips"><span>AI and ML (Basics)</span><span>Streamlit</span></div></div>
+<div class="sg rv"><h3>Tools</h3><div class="chips"><span>Git and GitHub</span></div></div>
+<div class="sg rv"><h3>Certifications</h3><div class="chips"><span>Infosys Python Part-1</span><span>Oracle Foundation Cloud Infrastructure AI</span></div></div>
+</div></section>
+
+<section id="contact" class="view"><div class="wrap"><h2 class="rv">Contact</h2>
+<p class="sub rv">Open to opportunities. Write to me at <a href="mailto:anuragadsule19@gmail.com">anuragadsule19@gmail.com</a></p>
+<div class="btns rv">
+<a class="btn solid" href="mailto:anuragadsule19@gmail.com">Email</a>
+<a class="btn" href="https://www.linkedin.com/in/anurag-adsule-440b02379" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/anuragadsule" target="_blank" rel="noopener">GitHub</a>
+</div></div></section>
+</main>
+
+<script>
+(function(){
+var names=["home","about","works","experience","skills","contact"];
+var views=[].slice.call(document.querySelectorAll(".view"));
+var links=[].slice.call(document.querySelectorAll("nav ul a"));
+var rvs=[].slice.call(document.querySelectorAll(".rv"));
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add("on")})},{threshold:.1});
+rvs.forEach(function(el){io.observe(el)});
+var cards=[].slice.call(document.querySelectorAll(".card"));
+cards.forEach(function(c,i){c.style.transitionDelay=i*90+"ms"});
+function mark(h){links.forEach(function(a){if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+function spy(){var y=innerHeight*0.35,cur="home";views.forEach(function(v){if(v.getBoundingClientRect().top<=y)cur=v.id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur="contact";mark(cur)}
+addEventListener("scroll",spy,{passive:true});spy();
+/* colour mode */
+var btns=[].slice.call(document.querySelectorAll(".modes button"));
+function mode(m,save){
+ document.documentElement.setAttribute("data-theme",m);
+ btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-m")===m))});
+ if(save){try{localStorage.setItem("theme",m)}catch(e){}}
+}
+mode(document.documentElement.getAttribute("data-theme")==="light"?"light":"dark",false);
+btns.forEach(function(b){b.addEventListener("click",function(){mode(b.getAttribute("data-m"),true)})});
+/* hover glow on cards */
+cards.forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")})});
+/* animated background */
+var cv=document.getElementById("bg"),cx=cv.getContext("2d"),W,H,P=[],m={x:-999,y:-999},dpr=Math.min(devicePixelRatio||1,2);
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function col(){return getComputedStyle(document.documentElement).getPropertyValue("--fg").trim()||"#fff"}
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);var n=Math.min(70,Math.floor(W*H/18000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3})}
+function draw(){cx.clearRect(0,0,W,H);var c=col();cx.fillStyle=c;cx.strokeStyle=c;
+for(var i=0;i<P.length;i++){var p=P[i];if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+cx.globalAlpha=.5;cx.beginPath();cx.arc(p.x,p.y,1.4,0,6.283);cx.fill();
+for(var j=i+1;j<P.length;j++){var q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){cx.globalAlpha=(1-d/130)*.22;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+var dm=Math.hypot(p.x-m.x,p.y-m.y);if(dm<170){cx.globalAlpha=(1-dm/170)*.5;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(m.x,m.y);cx.stroke()}}
+if(!still)requestAnimationFrame(draw)}
+addEventListener("pointermove",function(e){m.x=e.clientX;m.y=e.clientY});
+addEventListener("resize",function(){size();if(still)draw()});
+size();draw();
+if(still)btns.forEach(function(b){b.addEventListener("click",draw)});
+})();
+</script>
+</body>
+</html>
